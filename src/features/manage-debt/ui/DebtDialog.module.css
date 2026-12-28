@@ -1,0 +1,45 @@
+.dialog {
+  width: min(490px, 94vw);
+}
+.dialog small {
+  line-height: 1.5;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pair label {
+  align-content: space-between;
+}
+.error {
+  color: var(--expense);
+}
+.check {
+  display: flex;
+  align-items: center;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+@media (max-width: 440px) {
+  .dialog {
+    padding: 18px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+.preview {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 12px;
+  font-size: 15px;
+}

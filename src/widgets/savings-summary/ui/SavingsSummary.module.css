@@ -1,0 +1,55 @@
+.summary {
+  margin-bottom: 22px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.row > div {
+  flex: 1;
+}
+.row span {
+  background: var(--income-soft);
+  color: var(--income);
+  padding: 13px;
+  border-radius: 15px;
+  display: grid;
+}
+.row span svg {
+  width: 24px;
+  height: 24px;
+}
+.row strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.row button {
+  font-size: 14px;
+  color: var(--accent);
+}
+.warning {
+  color: var(--expense);
+  margin-top: 12px;
+}
+@media (max-width: 670px) {
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .row span {
+    display: none;
+  }
+  .row button {
+    grid-area: 1/2;
+  }
+  .row > div + div {
+    grid-column: span 2;
+  }
+  .row strong {
+    font-size: 17px;
+  }
+}

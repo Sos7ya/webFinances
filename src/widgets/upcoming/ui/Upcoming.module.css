@@ -1,0 +1,34 @@
+.upcoming {
+  margin-bottom: 22px;
+}
+.upcoming button {
+  color: var(--accent);
+  font-size: 14px;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.list button {
+  background: var(--inset);
+  padding: 14px;
+  border-radius: 12px;
+  justify-content: space-between;
+  color: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.list small {
+  margin-top: 4px;
+}
+.income {
+  color: var(--income);
+}
+@media (max-width: 820px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

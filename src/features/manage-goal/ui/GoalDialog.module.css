@@ -1,0 +1,15 @@
+.dialog small {
+  line-height: 1.55;
+}
+.info {
+  padding: 14px;
+  background: var(--inset);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.info small {
+  margin-top: 5px;
+}
+.error {
+  color: var(--expense);
+}

@@ -1,0 +1,157 @@
+.bar,
+.tools,
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bar {
+  height: 70px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+.brand svg {
+  width: 38px;
+  height: 36px;
+}
+.iconButton,
+.backup {
+  color: var(--secondary);
+  height: 40px;
+  min-width: 40px;
+  border-radius: 12px;
+}
+.iconButton {
+  background: var(--inset);
+}
+.iconButton svg {
+  width: 23px;
+  height: 23px;
+}
+.iconButton:hover,
+.backup:hover,
+.drawer nav button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  opacity: 1;
+}
+.tools {
+  margin-left: auto;
+}
+.backup {
+  font-size: 14px;
+  gap: 6px;
+  padding: 0 10px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 750;
+  font-size: 15px;
+}
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 22px 22px 0;
+  width: min(320px, 88vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+:global(body):has(.drawer[open]) {
+  overflow: hidden;
+}
+.panel {
+  min-height: 100%;
+  padding: 16px;
+}
+.heading {
+  justify-content: space-between;
+  padding: 0 4px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.drawer nav {
+  display: grid;
+  gap: 5px;
+}
+.drawer nav button {
+  justify-content: flex-start;
+  gap: 14px;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--secondary);
+  font-size: 16px;
+}
+.drawer nav button[aria-current] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: slide 180ms ease-out;
+  }
+  @keyframes slide {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+@media (max-width: 670px) {
+  .bar {
+    height: 62px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .backup span {
+    display: none;
+  }
+  .backup {
+    padding: 0;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .bar {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .backup,
+  .iconButton {
+    min-width: 36px;
+  }
+}

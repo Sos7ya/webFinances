@@ -1,0 +1,182 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(465px, 100%), 1fr));
+  gap: 22px;
+  align-items: start;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 64px 20px;
+  gap: 14px;
+}
+.empty p {
+  max-width: 410px;
+  line-height: 1.55;
+  font-size: 15px;
+  color: var(--secondary);
+  margin: 0;
+}
+.empty > span,
+.heading > span {
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 15px;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.empty svg,
+.heading span svg {
+  width: 24px;
+  height: 24px;
+}
+.heading,
+.numbers,
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.heading h2 {
+  overflow-wrap: anywhere;
+}
+.heading button {
+  margin-left: auto;
+  color: var(--muted);
+  padding: 6px;
+}
+.heading .edit:hover {
+  color: var(--accent);
+}
+.heading .edit + button {
+  margin-left: 0;
+}
+.heading button:hover {
+  color: var(--expense);
+}
+.numbers {
+  margin-top: 22px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.numbers strong {
+  font-size: 26px;
+  letter-spacing: -0.7px;
+}
+.card progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: var(--track);
+  overflow: hidden;
+  margin: 12px 0 8px;
+  accent-color: var(--accent);
+}
+.card progress::-webkit-progress-bar {
+  background: var(--track);
+}
+.card progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+}
+.next {
+  width: 100%;
+  margin: 20px 0 14px;
+  padding: 14px;
+  background: var(--inset);
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: left;
+  flex-wrap: wrap;
+}
+.next b {
+  margin-left: auto;
+}
+.next svg {
+  color: var(--accent);
+  width: 16px;
+}
+.buttons {
+  margin-bottom: 12px;
+}
+.buttons button {
+  flex: 1;
+  align-self: stretch;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 11px 6px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.buttons button + button {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.buttons button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.card details {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.card summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+.scroll {
+  overflow: auto;
+  max-height: 350px;
+  margin: 12px 0;
+}
+.scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+  text-align: right;
+}
+.scroll th,
+.scroll td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.scroll th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--secondary);
+}
+.scroll :is(td, th):first-child {
+  text-align: left;
+}
+.scroll svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  color: var(--income);
+}
+@media (max-width: 600px) {
+  .next {
+    font-size: 13px;
+  }
+  .buttons {
+    gap: 7px;
+  }
+  .next span {
+    width: 100%;
+  }
+  .next b {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}

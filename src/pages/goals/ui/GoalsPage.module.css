@@ -1,0 +1,158 @@
+.empty {
+  padding: 60px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.empty p {
+  max-width: 430px;
+  line-height: 1.55;
+  color: var(--secondary);
+  margin: 0;
+  font-size: 15px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  align-items: start;
+  gap: 22px;
+}
+.heading,
+.numbers,
+.buttons,
+.hint {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.heading > span,
+.empty span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 15px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.heading span svg,
+.empty svg {
+  width: 25px;
+  height: 25px;
+}
+.heading .done {
+  background: var(--income-soft);
+  color: var(--income);
+}
+.heading div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.heading small {
+  margin-top: 4px;
+}
+.heading button {
+  padding: 5px;
+  color: var(--secondary);
+}
+.heading button:hover,
+.numbers b {
+  color: var(--accent);
+}
+.heading .overdue {
+  color: var(--expense);
+}
+.numbers {
+  margin-top: 20px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.numbers strong {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+}
+.numbers b {
+  margin-left: auto;
+  font-size: 14px;
+}
+.card progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 9px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--track);
+  margin: 10px 0 16px;
+}
+.card progress::-webkit-progress-bar {
+  background: var(--track);
+}
+.card progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--brand-start), var(--logo-light));
+  border-radius: 10px;
+}
+.card progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.hint {
+  font-size: 14px;
+  color: var(--secondary);
+  gap: 8px;
+  min-height: 22px;
+}
+.hint svg {
+  color: var(--accent);
+  width: 17px;
+}
+.buttons {
+  margin-top: 20px;
+}
+.buttons button {
+  flex: 1;
+  font-size: 14px;
+  min-height: 42px;
+}
+.buttons button:first-child {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--accent);
+  height: 46px;
+}
+.buttons button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.card details {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.card summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.entries {
+  max-height: 210px;
+  overflow: auto;
+}
+.entries div {
+  padding-top: 12px;
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  .heading {
+    gap: 7px;
+  }
+  .heading > span {
+    width: 38px;
+    height: 38px;
+  }
+  .numbers strong {
+    font-size: 20px;
+  }
+}

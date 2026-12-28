@@ -1,0 +1,165 @@
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--secondary);
+}
+.label span {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 750;
+  font-size: 15px;
+}
+.cards {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cards section {
+  position: relative;
+  overflow: hidden;
+  height: 186px;
+  padding: 23px 26px;
+}
+.balance {
+  background: linear-gradient(112deg, var(--brand-start), var(--brand-end));
+  color: var(--on-brand);
+  border: none;
+}
+.label span svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
+}
+.balance .label {
+  color: var(--on-brand);
+}
+.balance span {
+  background: color-mix(in srgb, var(--on-brand) 17%, transparent);
+  color: var(--on-brand);
+}
+.balance button {
+  margin-left: auto;
+  color: color-mix(in srgb, var(--on-brand) 86%, transparent);
+  padding: 5px;
+}
+.cards strong {
+  display: block;
+  font-size: clamp(26px, 2.65vw, 36px);
+  margin-top: 13px;
+  font-weight: 800;
+  letter-spacing: -1.1px;
+  position: relative;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+.spark,
+.waves {
+  position: absolute;
+  width: 100%;
+  height: 34%;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.waves {
+  height: 82%;
+}
+.income span,
+.income svg {
+  color: var(--income-chart);
+}
+.income span {
+  background: var(--income-soft);
+}
+.expense span,
+.expense svg {
+  color: var(--expense-chart);
+}
+.expense span {
+  background: var(--expense-soft);
+}
+@media (max-width: 1000px) {
+  .cards {
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .cards section {
+    padding: 18px;
+  }
+  .label {
+    font-size: 14px;
+    gap: 8px;
+  }
+}
+@media (max-width: 820px) {
+  .cards section {
+    padding: 14px;
+    height: 155px;
+  }
+  .label {
+    font-size: 12px;
+  }
+  .label span {
+    width: 28px;
+    height: 28px;
+  }
+  .label span svg {
+    width: 17px;
+  }
+}
+@media (max-width: 670px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cards section {
+    height: 125px;
+    border-radius: 16px;
+    padding: 13px;
+  }
+  .cards .balance {
+    grid-column: span 2;
+    height: 140px;
+    padding: 18px;
+  }
+  .cards .balance strong {
+    font-size: 32px;
+  }
+  .balance .label {
+    font-size: 15px;
+  }
+  .label {
+    gap: 5px;
+    font-size: clamp(10px, 2.9vw, 13px);
+  }
+  .label span {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+  .balance span {
+    width: 32px;
+    height: 32px;
+  }
+  .cards strong {
+    font-size: clamp(18px, 5.6vw, 27px);
+    margin-top: 9px;
+  }
+}
+@media (max-width: 390px) {
+  .label {
+    font-size: 10px;
+  }
+  .cards section {
+    padding: 11px;
+  }
+}

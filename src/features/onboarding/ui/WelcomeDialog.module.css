@@ -1,0 +1,88 @@
+.dialog {
+  width: min(440px, 92vw);
+  padding: clamp(20px, 5vw, 34px);
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 24px 80px var(--dialog-shadow);
+  background: linear-gradient(var(--accent-soft), var(--surface) 145px);
+}
+.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(5px);
+}
+.mark {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--brand-end), var(--brand-start));
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 0 auto 18px;
+  color: var(--on-brand);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.mark svg:first-child {
+  width: 29px;
+  height: 29px;
+}
+.mark svg:last-child {
+  position: absolute;
+  right: -21px;
+  top: -5px;
+  color: var(--accent);
+}
+.dialog h2,
+.dialog p {
+  text-align: center;
+}
+.dialog h2 {
+  font-size: clamp(21px, 5vw, 26px);
+}
+.dialog p {
+  margin: 6px 0 24px;
+  color: var(--secondary);
+  font-size: 15px;
+}
+.dialog form {
+  gap: 18px;
+}
+.dialog input {
+  font-size: 16px;
+  font-weight: 550;
+  padding: 13px 14px;
+  border-radius: 12px;
+}
+.dialog input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.amount {
+  position: relative;
+}
+.amount input {
+  padding-right: 40px;
+}
+.amount span {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 17px;
+  color: var(--secondary);
+}
+.hint {
+  margin-top: -10px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+.error {
+  color: var(--expense);
+  font-size: 13px;
+}
+.restore {
+  color: var(--accent);
+  font-size: 14px;
+  margin: 18px auto 0;
+}
