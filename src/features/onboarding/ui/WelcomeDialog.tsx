@@ -6,8 +6,10 @@ import styles from "./WelcomeDialog.module.css";
 
 export function WelcomeDialog({
   onComplete,
+  openAuth,
   openBackup,
 }: {
+  openAuth?: () => void;
   openBackup: () => void;
   onComplete: (profile: Profile) => void;
 }) {
@@ -52,6 +54,9 @@ export function WelcomeDialog({
       </div>
       <h2 id="welcome-title">Добро пожаловать!</h2>
       <p>Настроим WebFinance для вас.</p>
+      {openAuth && (
+        <button className={styles.restore} onClick={openAuth}>Профиль и вход</button>
+      )}
       <form onSubmit={submit} onInput={() => setError("")}>
         <label>
           Как к вам обращаться?

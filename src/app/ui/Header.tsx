@@ -30,10 +30,12 @@ export function Header({
   page,
   navigate,
   name,
+  openAuth,
   openBackup,
 }: {
   page: Page;
   name?: string;
+  openAuth?: () => void;
   openBackup: () => void;
   navigate: (page: Page) => void;
 }) {
@@ -52,13 +54,7 @@ export function Header({
           <Menu />
         </button>
         <button className={styles.brand} onClick={() => navigate("overview")}>
-          <svg width="40" height="36" viewBox="0 0 40 36" aria-hidden>
-            <path fill="var(--accent)" d="M0 5h8l6 17 6-17h8L18 32h-8z" />
-            <path
-              fill="var(--logo-light)"
-              d="M19 21l4-11 4 12 6-17h7L31 32h-8z"
-            />
-          </svg>
+          <img src={import.meta.env.BASE_URL + "webfinance.svg"} width="40" height="40" alt="" />
           WebFinance
         </button>
         <dialog
@@ -98,6 +94,11 @@ export function Header({
                   </button>
                 );
               })}
+              {openAuth && (
+                <button onClick={() => { menu.current?.close(); openAuth(); }}>
+                  <UserRound /> Профиль и вход
+                </button>
+              )}
             </nav>
           </div>
         </dialog>

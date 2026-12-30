@@ -1,3 +1,4 @@
+import { AuthDialog, authEnabled } from "@/features/auth";
 import { ForecastSummary } from "@/widgets/forecast-summary";
 import { buildForecast, monthEnd } from "@/features/forecast";
 import { GoalsPage } from "@/pages/goals";
@@ -60,6 +61,10 @@ function Workspace({
   onRestore: () => void;
   restored: boolean;
 }) {
+  const [auth, setAuth] = useState(() =>
+    authEnabled && new URLSearchParams(location.search).has("auth"),
+  );
+  const openAuth = authEnabled ? () => setAuth(true) : undefined;
   const [backup, setBackup] = useState(false);
   const [notice, setNotice] = useState(restored);
   const openBackup = () => setBackup(true);
@@ -227,7 +232,7 @@ function Workspace({
         />
       )}
       {!profile && rows.length === 0 && !removed && (
-        <WelcomeDialog onComplete={setProfile} openBackup={openBackup} />
+        <WelcomeDialog onComplete={setProfile} openBackup={openBackup} openAuth={openAuth} />
       )}
       {backup && (
         <BackupDialog
@@ -242,7 +247,9 @@ function Workspace({
           onRestore={onRestore}
         />
       )}
+      {auth && <AuthDialog close={() => setAuth(false)} />}
       <Header
+        openAuth={openAuth}
         openBackup={openBackup}
         page={page}
         navigate={(next) => {
