@@ -51,7 +51,10 @@ export function Upcoming({
           >
             <span>
               {item.title}
-              <small>{dayLabel(item.date)}</small>
+              <small>
+                {dayLabel(item.date)}
+                {item.reserved && " · Зарезервирован"}
+              </small>
             </span>
             <b className={item.amount > 0 ? styles.income : undefined}>
               {!hidden && item.amount > 0 ? "+" : ""}

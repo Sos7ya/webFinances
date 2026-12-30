@@ -33,7 +33,9 @@ export function ForecastSummary({
       </button>
       {risk && (
         <small className={styles.alert}>
-          {firstGap ? "Баланс станет отрицательным" : "Не хватит денег на цели"}{" "}
+          {firstGap
+            ? "Баланс станет отрицательным"
+            : "Не хватит денег на резервы"}{" "}
           · {risk.date.split("-").reverse().join(".")}
         </small>
       )}

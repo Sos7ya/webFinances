@@ -1,12 +1,17 @@
 import { ForecastSummary } from "@/widgets/forecast-summary";
-import { buildForecast } from "@/features/forecast";
+import { buildForecast, monthEnd } from "@/features/forecast";
 import { GoalsPage } from "@/pages/goals";
 import { useGoals, savingsSummary } from "@/entities/goal";
 import { SavingsSummary } from "@/widgets/savings-summary";
 import { BackupDialog } from "@/features/backup";
 import { DebtsPage } from "@/pages/debts";
 import { DebtSummary } from "@/widgets/debt-summary";
-import { useDebts, projectDebt, plannedPayments } from "@/entities/debt";
+import {
+  type Debt,
+  useDebts,
+  projectDebt,
+  plannedPayments,
+} from "@/entities/debt";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PlanPage } from "@/pages/plan";
 import { Upcoming } from "@/widgets/upcoming";
@@ -20,6 +25,12 @@ import { AnalyticsPage } from "@/pages/analytics";
 import { AddTransaction } from "@/features/add-transaction";
 import { SelectMonth } from "@/features/select-month";
 import {
+  type Transaction,
+  type Schedule,
+  type Occurrence,
+  toggleReservation,
+  keepReservations,
+  subscriptionReserves,
   useTransactions,
   monthlyReport,
   useSchedules,
@@ -50,8 +61,13 @@ function Workspace({
   const openBackup = () => setBackup(true);
 
   const { rows, addTransaction, error } = useTransactions();
-  const { rules, saveRule, removeRule, scheduleError } = useSchedules();
-  const { debts, saveDebt, removeDebt, debtError } = useDebts();
+  const {
+    rules,
+    saveRule: persistRule,
+    removeRule,
+    scheduleError,
+  } = useSchedules();
+  const { debts, saveDebt: persistDebt, removeDebt, debtError } = useDebts();
   const projections = useMemo(
     () => debts.map((debt) => projectDebt(debt, rows)),
     [debts, rows],
@@ -78,23 +94,62 @@ function Workspace({
     [rows, month, days, openingBalance],
   );
   const { goals, goalError, saveGoal, removeGoal } = useGoals();
-  const savings = savingsSummary(goals, report.balance);
+  const reservations = useMemo(
+    () => [
+      ...installments.filter((item) => item.reserved),
+      ...rules.flatMap((rule) => subscriptionReserves(rule, rows)),
+    ],
+    [installments, rules, rows],
+  );
+  const paymentReserve = reservations.reduce(
+    (sum, item) => sum - item.amount,
+    0,
+  );
+  const savings = {
+    ...savingsSummary(goals, report.balance - paymentReserve),
+    paymentReserve,
+  };
+  function saveRule(rule: Schedule) {
+    persistRule(keepReservations(rule, subscriptionReserves(rule, rows)));
+  }
+  function saveDebt(debt: Debt, early?: Transaction) {
+    if (!debt.reservations) return persistDebt(debt);
+    persistDebt(
+      keepReservations(
+        debt,
+        plannedPayments([projectDebt(debt, early ? [early, ...rows] : rows)]),
+      ),
+    );
+  }
+  function toggle(item: Occurrence) {
+    if (item.debtId) {
+      const debt = debts.find((d) => d.id === item.debtId);
+      if (debt) persistDebt(toggleReservation(debt, item, savings.available));
+    } else {
+      const rule = rules.find((r) => r.id === item.scheduleId);
+      if (rule) persistRule(toggleReservation(rule, item, savings.available));
+    }
+  }
+  const reservationControls = { available: savings.available, toggle };
   const [horizon, setHorizon] = useState(30);
   const [showForecast, setShowForecast] = useState(false);
   const forecastDays = page === "analytics" ? horizon : 30;
   const todayKey = iso(today);
+  const projection = useMemo(
+    () => ({
+      today: todayKey,
+      balance: report.balance,
+      rules,
+      rows,
+      goals,
+      installments,
+      reservations,
+    }),
+    [todayKey, report.balance, rules, rows, goals, installments, reservations],
+  );
   const forecast = useMemo(
-    () =>
-      buildForecast({
-        today: todayKey,
-        days: forecastDays,
-        balance: report.balance,
-        rules,
-        rows,
-        goals,
-        installments,
-      }),
-    [todayKey, forecastDays, report.balance, rules, rows, goals, installments],
+    () => buildForecast({ ...projection, days: forecastDays }),
+    [projection, forecastDays],
   );
   const summary = { report, hidden, onToggle: () => setHidden(!hidden) };
   const controls = (
@@ -208,6 +263,8 @@ function Workspace({
           />
         ) : page === "debts" ? (
           <DebtsPage
+            installments={installments}
+            reserve={reservationControls}
             rules={rules}
             saveRule={saveRule}
             removeRule={removeRule}
@@ -233,6 +290,8 @@ function Workspace({
         )}
         {page === "plan" && (
           <PlanPage
+            reserve={reservationControls}
+            closing={monthEnd(projection, planMonth)}
             installments={installments}
             month={planMonth}
             hidden={hidden}
@@ -240,7 +299,14 @@ function Workspace({
             rules={rules}
             saveRule={saveRule}
             removeRule={removeRule}
-            onConfirm={addTransaction}
+            onConfirm={(row) => {
+              const held = reservations.find(
+                (item) =>
+                  item.scheduleId === row.scheduleId && item.date === row.date,
+              );
+              if (held) toggle(held);
+              addTransaction(row);
+            }}
           />
         )}
         {error && (
@@ -267,7 +333,7 @@ function Workspace({
               )
             }
             savingsSummary={
-              goals.length > 0 && (
+              (goals.length > 0 || paymentReserve > 0) && (
                 <SavingsSummary
                   {...savings}
                   hidden={hidden}

@@ -17,6 +17,7 @@ import styles from "./GoalsPage.module.css";
 type Props = {
   goals: Goal[];
   available: number;
+  paymentReserve: number;
   reserved: number;
   hidden: boolean;
   save: (goal: Goal) => void;
@@ -28,6 +29,7 @@ export function GoalsPage({
   goals,
   available,
   reserved,
+  paymentReserve,
   hidden,
   save,
   remove,
@@ -48,6 +50,7 @@ export function GoalsPage({
       </div>
       <SavingsSummary
         reserved={reserved}
+        paymentReserve={paymentReserve}
         available={available}
         hidden={hidden}
       />

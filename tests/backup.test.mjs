@@ -163,3 +163,27 @@ test("Подписки и списания сохраняются в резер�
   data.transactions.push({ ...row, scheduleId: "sub" });
   assert.deepEqual(parseBackup(serializeBackup(data)).data, data);
 });
+test("Резервы платежей сохраняются, неверные суммы и даты отклоняются", () => {
+  const data = structuredClone(sample);
+  data.debts[0].reservations = { "2026-02-28": 40000 };
+  data.schedules.push({
+    id: "cinema",
+    title: "Кино",
+    category: "Подписки",
+    date: "2026-02-01",
+    amount: -15000,
+    interval: "monthly",
+    skipped: [],
+    changes: [],
+    reservations: { "2026-02-01": 15000 },
+  });
+  assert.deepEqual(parseBackup(serializeBackup(data)).data, data);
+  for (const invalid of [
+    { "2026-02-30": 42 },
+    { "2026-02-28": -1 },
+    ["broken"],
+  ]) {
+    data.debts[0].reservations = invalid;
+    assert.throws(() => parseBackup(serializeBackup(data)));
+  }
+});

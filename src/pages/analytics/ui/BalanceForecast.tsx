@@ -54,7 +54,7 @@ export function BalanceForecast({
             className={styles.alert}
             onClick={() => setSelection(firstShortfall.date)}
           >
-            {label(firstShortfall.date)} · Для сохранения накоплений не хватит{" "}
+            {label(firstShortfall.date)} · Для сохранения резервов не хватит{" "}
             {amount(-firstShortfall.available)} <ArrowRight />
           </button>
         )}
@@ -121,6 +121,7 @@ export function BalanceForecast({
                         : event.amount > 0
                           ? "Доход"
                           : "Расход"}
+                    {event.reserved && " · Из резерва"}
                     {event.date < day.date && " · срок " + label(event.date)}
                   </small>
                 </span>
@@ -154,6 +155,11 @@ export function BalanceForecast({
             <div className={styles.row}>
               Из него на цели<strong>{amount(day.reserved)}</strong>
             </div>
+            {day.paymentReserve > 0 && (
+              <div className={styles.row}>
+                На платежи<strong>{amount(day.paymentReserve)}</strong>
+              </div>
+            )}
             <div className={styles.row}>
               Свободно
               <strong
@@ -167,10 +173,11 @@ export function BalanceForecast({
       </section>
       <p className={styles.note}>
         Расчёт начинается с текущего баланса и учитывает план с сегодняшнего
-        дня. Просроченные платежи по долгам отнесены на сегодня. Прошлые
-        неподтверждённые операции и незапланированные траты не учтены. Взносы на
-        цели со сроком уменьшают свободный остаток в конце месяца или в день
-        цели, если он наступит раньше. Прогноз не создаёт операций.
+        дня. Просроченные платежи по долгам и зарезервированные списания
+        отнесены на сегодня. Прошлые неподтверждённые операции и
+        незапланированные траты не учтены. Взносы на цели со сроком уменьшают
+        свободный остаток в конце месяца или в день цели, если он наступит
+        раньше. Прогноз не создаёт операций.
       </p>
     </>
   );

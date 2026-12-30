@@ -18,7 +18,7 @@ type Props = {
     | { type: "create" }
     | { type: "prepay" | "change"; projection: Projection };
   close: () => void;
-  save: (debt: Debt) => void;
+  save: (debt: Debt, early?: Transaction) => void;
   record: (row: Transaction) => void;
   rows: Transaction[];
 };
@@ -64,7 +64,9 @@ export function DebtDialog({ action, close, save, record, rows }: Props) {
           return setError(
             "Сохранить срок с такой суммой не получится. Уменьшите взнос или выберите сокращение срока.",
           );
-        save(revised);
+        save(revised, row);
+      } else if (action.projection.debt.reservations) {
+        save(action.projection.debt, row);
       }
       record(row);
     } else {

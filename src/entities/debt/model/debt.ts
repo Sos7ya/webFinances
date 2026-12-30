@@ -10,6 +10,7 @@ export type Debt = {
   /** Годовая ставка в сотых долях процента. */
   rate: number;
   changes: Record<string, number>;
+  reservations?: Record<string, number>;
 };
 type LedgerRow = {
   debtId?: string;
@@ -109,6 +110,7 @@ export function plannedPayments(projections: Projection[]) {
       date: item.date,
       amount: -item.amount,
       status: item.paid ? ("done" as const) : ("pending" as const),
+      reserved: !item.paid && debt.reservations?.[item.date] === item.amount,
       blocked: !item.paid && item !== pending[0],
     })),
   );

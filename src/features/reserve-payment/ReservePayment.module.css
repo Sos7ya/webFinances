@@ -1,0 +1,29 @@
+.control {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+.control button {
+  font-size: 12px;
+  border-radius: 9px;
+  gap: 5px;
+  padding: 8px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.control button[aria-pressed="true"] {
+  color: var(--income);
+  background: var(--income-soft);
+}
+.control svg {
+  height: 15px;
+  width: 15px;
+}
+.control button:disabled {
+  background: var(--inset);
+  color: var(--muted);
+  cursor: default;
+}
+.control small {
+  font-size: 11px;
+}

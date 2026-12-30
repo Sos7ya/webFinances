@@ -1,3 +1,7 @@
+import {
+  ReservePayment,
+  type ReservationControls,
+} from "@/features/reserve-payment";
 import { useState, type ComponentProps } from "react";
 import {
   Repeat,
@@ -16,6 +20,7 @@ import { DebtDialog } from "@/features/manage-debt";
 import type { Debt, Projection } from "@/entities/debt";
 import { AddTransaction, TransactionDialog } from "@/features/add-transaction";
 import {
+  type Occurrence,
   type Transaction,
   type Schedule,
   intervals,
@@ -26,13 +31,15 @@ import { iso } from "@/shared/lib/date";
 import styles from "./DebtsPage.module.css";
 
 type Props = {
+  reserve: ReservationControls;
+  installments: Occurrence[];
   rules: Schedule[];
   saveRule: (rule: Schedule) => void;
   removeRule: (id: string) => void;
   projections: Projection[];
   hidden: boolean;
   rows: Transaction[];
-  save: (debt: Debt) => void;
+  save: (debt: Debt, early?: Transaction) => void;
   remove: (id: string) => void;
   record: (row: Transaction) => void;
   openPlan: (month: string) => void;
@@ -46,6 +53,8 @@ const icons = {
 const format = (date: string) => date.split("-").reverse().join(".");
 export function DebtsPage({
   projections,
+  reserve,
+  installments,
   rules,
   saveRule,
   removeRule,
@@ -175,8 +184,9 @@ export function DebtsPage({
                   ) : (
                     <p>Нет предстоящих списаний</p>
                   )}
+                  {next && <ReservePayment item={next} controls={reserve} />}
                   {next && (
-                    <small>
+                    <small className={styles.hint}>
                       Подтвердить, пропустить или изменить сумму можно в плане.
                     </small>
                   )}
@@ -205,6 +215,9 @@ export function DebtsPage({
               const { debt, balance, pending, history } = projection;
               const Icon = icons[debt.kind];
               const next = pending[0];
+              const payment = installments.find(
+                (item) => item.debtId === debt.id && item.status === "pending",
+              );
               const percent = balance
                 ? Math.floor((100 * (debt.original - balance)) / debt.original)
                 : 100;
@@ -271,6 +284,9 @@ export function DebtsPage({
                         <b>{money(next.amount, hidden)}</b>
                         <ArrowRight />
                       </button>
+                      {payment && (
+                        <ReservePayment item={payment} controls={reserve} />
+                      )}
                       <div className={styles.buttons}>
                         <button
                           onClick={() =>

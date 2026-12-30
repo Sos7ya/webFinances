@@ -1,3 +1,7 @@
+import {
+  ReservePayment,
+  type ReservationControls,
+} from "@/features/reserve-payment";
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, Check, Pencil, Trash2, Repeat2 } from "lucide-react";
 import {
@@ -15,6 +19,8 @@ import { iso, dayLabel } from "@/shared/lib/date";
 import styles from "./PlanPage.module.css";
 
 type Props = {
+  reserve: ReservationControls;
+  closing: { balance: number; available: number | null };
   installments: Occurrence[];
   month: string;
   hidden: boolean;
@@ -28,6 +34,8 @@ const fullDate = (date: string) => date.split("-").reverse().join(".");
 
 export function PlanPage({
   month,
+  reserve,
+  closing,
   installments,
   hidden,
   rules,
@@ -40,6 +48,10 @@ export function PlanPage({
   const today = iso(new Date());
   const items = occurrences(rules, rows, month, installments);
   const pending = items.filter((item) => item.status === "pending");
+  const held = pending.reduce(
+    (sum, item) => (item.reserved ? sum - item.amount : sum),
+    0,
+  );
   const incoming = pending.reduce(
     (sum, item) => sum + Math.max(0, item.amount),
     0,
@@ -62,6 +74,50 @@ export function PlanPage({
             <strong>{money(outgoing, hidden)}</strong>
           </div>
         </div>
+        <div className={styles.closing}>
+          <div>
+            <small>
+              {closing.available === null
+                ? "Баланс на конец месяца"
+                : "Предполагаемый остаток на конец месяца"}
+            </small>
+            <strong
+              className={closing.balance < 0 ? styles.negative : undefined}
+            >
+              {money(closing.balance, hidden)}
+            </strong>
+          </div>
+          {closing.available !== null && (
+            <div>
+              <small>Свободно к концу месяца</small>
+              <strong
+                className={closing.available < 0 ? styles.negative : undefined}
+              >
+                {money(closing.available, hidden)}
+              </strong>
+            </div>
+          )}
+          {held > 0 && (
+            <small>
+              Зарезервировано на платежи этого месяца · {money(held, hidden)}
+            </small>
+          )}
+        </div>
+        {closing.available !== null && (
+          <details className={styles.explanation}>
+            <summary>Как считается остаток</summary>
+            <small>
+              К текущему балансу прибавляем плановые доходы и вычитаем расходы с
+              сегодняшнего дня до конца выбранного месяца. Из просроченных
+              операций учитываем только взносы по долгам и платежи с резервом.
+            </small>
+            <small>
+              Свободный остаток — это баланс за вычетом накоплений, плановых
+              взносов на цели и резервов на более поздние платежи. При списании
+              резерв освобождается.
+            </small>
+          </details>
+        )}
         {!items.length && (
           <div className={styles.empty}>
             <CalendarDays />
@@ -110,9 +166,10 @@ export function PlanPage({
                       >
                         Подтвердить
                       </button>
-                    ) : (
+                    ) : !item.reserved ? (
                       <small>Запланировано</small>
-                    )}
+                    ) : null}
+                    <ReservePayment item={item} controls={reserve} />
                     {rule && (
                       <button
                         onClick={() =>
@@ -134,8 +191,9 @@ export function PlanPage({
           );
         })}
         <small className={styles.note}>
-          Подтвердить операцию можно с назначенной даты. Она попадёт в историю
-          за этот день и изменит баланс.
+          Подтвердить платёж можно с назначенной даты. Чтобы снять резерв,
+          нажмите «Зарезервирован». При изменении суммы или даты платежа резерв
+          снимается автоматически.
         </small>
       </section>
       <section>

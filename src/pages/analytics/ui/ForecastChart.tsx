@@ -20,7 +20,7 @@ export function ForecastChart({
     min = bottom - span * 0.1;
   const x = (i: number) => (100 * i) / (days.length - 1);
   const y = (value: number) => (100 * (max - value)) / (max - min);
-  const distinct = days.some((d) => d.reserved > 0);
+  const distinct = days.some((d) => d.available !== d.balance);
   function line(key: "balance" | "available") {
     return days
       .map((d, i) =>

@@ -13,10 +13,12 @@ export type Schedule = Omit<Transaction, "scheduleId"> & {
   end?: string;
   changes: { from: string; amount: number }[];
   skipped: string[];
+  reservations?: Record<string, number>;
 };
 export type Occurrence = Transaction & {
   scheduleId: string;
   blocked?: boolean;
+  reserved?: boolean;
   status: "done" | "skipped" | "pending";
 };
 
@@ -94,17 +96,20 @@ export function occurrences(
         continue;
       const actual = confirmed.get(rule.id + ":" + date);
       if (actual && subscriptions.has(rule.id)) continue;
+      const amount = actual?.amount ?? amountAt(rule, date);
+      const skipped = rule.skipped.includes(date);
       result.push({
         scheduleId: rule.id,
+        reserved:
+          !actual &&
+          !skipped &&
+          rule.category === "Подписки" &&
+          rule.reservations?.[date] === -amount,
         title: actual?.title ?? rule.title,
         category: rule.category,
         date,
-        amount: actual?.amount ?? amountAt(rule, date),
-        status: actual
-          ? "done"
-          : rule.skipped.includes(date)
-            ? "skipped"
-            : "pending",
+        amount,
+        status: actual ? "done" : skipped ? "skipped" : "pending",
       });
     }
   }
@@ -125,7 +130,7 @@ export function confirmOccurrence(
     )
   )
     return null;
-  const { status, blocked, ...transaction } = item;
+  const { status, blocked, reserved, ...transaction } = item;
   return transaction;
 }
 

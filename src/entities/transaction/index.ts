@@ -21,3 +21,8 @@ export {
   type Interval,
 } from "./model/schedule";
 export { useSchedules } from "./model/useSchedules";
+export {
+  toggleReservation,
+  keepReservations,
+  subscriptionReserves,
+} from "./model/reservations";

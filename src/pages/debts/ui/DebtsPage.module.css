@@ -180,3 +180,7 @@
     margin-right: auto;
   }
 }
+.hint,
+.card .buttons {
+  margin-top: 12px;
+}

@@ -65,10 +65,22 @@ function validEntry(
   );
 }
 
+function validReservations(value: unknown) {
+  return (
+    value === undefined ||
+    (object(value) &&
+      Object.entries(value).every(
+        ([key, amount]) => date(key) && positive(amount),
+      ))
+  );
+}
+
 function validSchedule(value: unknown): value is Schedule {
   if (
     !object(value) ||
     !validEntry(value) ||
+    !validReservations(value.reservations) ||
+    (value.reservations !== undefined && value.category !== "Подписки") ||
     value.debtId ||
     value.scheduleId ||
     !text(value.id) ||
@@ -102,6 +114,7 @@ function validDebt(value: unknown): value is Debt {
     text(value.title, 70) &&
     typeof value.kind === "string" &&
     ["Ипотека", "Кредит", "Рассрочка", "Личный долг"].includes(value.kind) &&
+    validReservations(value.reservations) &&
     positive(value.original) &&
     positive(value.opening) &&
     value.opening <= value.original &&

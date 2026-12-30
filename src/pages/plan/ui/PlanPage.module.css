@@ -66,7 +66,7 @@
   display: grid;
   justify-items: center;
   gap: 5px;
-  width: 132px;
+  width: 156px;
   font-size: 12px;
   color: var(--secondary);
 }
@@ -117,11 +117,62 @@
     display: flex;
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .totals div {
     padding: 11px;
   }
   .totals small {
     font-size: 11px;
+  }
+}
+.closing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  background: var(--accent-soft);
+  border-radius: 14px;
+  color: var(--accent);
+}
+.closing small {
+  color: var(--secondary);
+}
+.closing > small {
+  grid-column: 1/-1;
+}
+.closing > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.closing strong {
+  font-size: clamp(16px, 2vw, 24px);
+  overflow-wrap: anywhere;
+}
+.negative {
+  color: var(--expense);
+}
+.explanation {
+  margin: 12px 0;
+  line-height: 1.55;
+}
+.explanation summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.explanation small {
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  .closing {
+    padding: 12px;
+  }
+  .closing small {
+    font-size: 12px;
   }
 }

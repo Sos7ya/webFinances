@@ -73,6 +73,7 @@ export function plannedSavings(goals: Goal[], start: string, end: string) {
           entries: [...projected.entries, { date, amount: due }],
         };
       }
+      if (month === end.slice(0, 7)) break;
       month = new Date(Date.UTC(year, m, 1)).toISOString().slice(0, 7);
     }
   }
