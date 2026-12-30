@@ -34,3 +34,52 @@ test("Каждая тема задаёт все цвета, используем
     for (const name of tokens) assert.ok(theme.colors[name], id + " / " + name);
   }
 });
+
+function luminance(hex) {
+  const [r, g, b] = hex
+    .slice(1)
+    .match(/../g)
+    .map((pair) => {
+      const n = Number.parseInt(pair, 16) / 255;
+      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+    });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+for (const id of ["grayPink", "whitePink"]) {
+  test(id + " — контраст подписей, кнопок и финансовых показателей", () => {
+    const { colors } = themes[id];
+    const pairs = [
+      ["on-primary", "primary"],
+      ["on-brand", "brand-start"],
+      ["on-brand", "brand-end"],
+      ["accent", "accent-soft"],
+      ["secondary", "accent-soft"],
+      ["income", "income-soft"],
+      ["expense", "expense-soft"],
+      ["warning", "warning-soft"],
+    ];
+    for (const background of ["canvas", "surface", "inset"]) {
+      for (const color of [
+        "text",
+        "secondary",
+        "muted",
+        "accent",
+        "income",
+        "expense",
+        "warning",
+      ]) {
+        pairs.push([color, background]);
+      }
+    }
+    for (const [color, background] of pairs) {
+      const a = luminance(colors[color]);
+      const b = luminance(colors[background]);
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      assert.ok(
+        ratio >= 4.5,
+        color + " / " + background + " = " + ratio.toFixed(2),
+      );
+    }
+  });
+}
