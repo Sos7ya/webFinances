@@ -12,7 +12,7 @@ import {
   projectDebt,
   plannedPayments,
 } from "@/entities/debt";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Undo2, X } from "lucide-react";
 import { PlanPage } from "@/pages/plan";
 import { Upcoming } from "@/widgets/upcoming";
 import { useState, useMemo } from "react";
@@ -22,10 +22,14 @@ import { Header, pages, type Page } from "./ui/Header";
 import { OverviewPage } from "@/pages/overview";
 import { TransactionsPage } from "@/pages/transactions";
 import { AnalyticsPage } from "@/pages/analytics";
-import { AddTransaction } from "@/features/add-transaction";
+import {
+  AddTransaction,
+  EditTransactionDialog,
+} from "@/features/add-transaction";
 import { SelectMonth } from "@/features/select-month";
 import {
   type Transaction,
+  type StoredTransaction,
   type Schedule,
   type Occurrence,
   toggleReservation,
@@ -60,7 +64,17 @@ function Workspace({
   const [notice, setNotice] = useState(restored);
   const openBackup = () => setBackup(true);
 
-  const { rows, addTransaction, error } = useTransactions();
+  const {
+    rows,
+    addTransaction,
+    error,
+    updateTransaction,
+    removeTransaction,
+    removed,
+    undoDelete,
+    dismissRemoval,
+  } = useTransactions();
+  const [editing, setEditing] = useState<StoredTransaction | null>(null);
   const {
     rules,
     saveRule: persistRule,
@@ -181,7 +195,7 @@ function Workspace({
         <SelectMonth
           month={month}
           onChange={setMonth}
-          available={rows.map((row) => row.date.slice(0, 7))}
+          available={[month, ...rows.map((row) => row.date.slice(0, 7))]}
         />
       )}
       <AddTransaction
@@ -199,7 +213,20 @@ function Workspace({
   );
   return (
     <>
-      {!profile && rows.length === 0 && (
+      {editing && (
+        <EditTransactionDialog
+          row={editing}
+          hidden={hidden}
+          close={() => setEditing(null)}
+          update={(fields) => {
+            const message = updateTransaction(editing.id, fields);
+            if (!message) setMonth(fields.date.slice(0, 7));
+            return message;
+          }}
+          remove={() => removeTransaction(editing.id)}
+        />
+      )}
+      {!profile && rows.length === 0 && !removed && (
         <WelcomeDialog onComplete={setProfile} openBackup={openBackup} />
       )}
       {backup && (
@@ -309,15 +336,11 @@ function Workspace({
             }}
           />
         )}
-        {error && (
-          <p role="alert">
-            Не удалось сохранить данные в браузере. Операция доступна до
-            обновления страницы.
-          </p>
-        )}
+        {error && <p role="alert">{error}</p>}
 
         {page === "overview" && (
           <OverviewPage
+            onEdit={setEditing}
             {...summary}
             forecastSummary={
               month === current && (
@@ -365,12 +388,24 @@ function Workspace({
         )}
         {page === "transactions" && (
           <TransactionsPage
-            key={rows.length}
+            onEdit={setEditing}
             transactions={report.transactions}
             hidden={hidden}
           />
         )}
       </main>
+      {removed && (
+        <div className="undo-removal" role="status">
+          <span>Операция удалена</span>
+          <button onClick={undoDelete}>
+            <Undo2 />
+            Отменить
+          </button>
+          <button aria-label="Закрыть уведомление" onClick={dismissRemoval}>
+            <X />
+          </button>
+        </div>
+      )}
     </>
   );
 }

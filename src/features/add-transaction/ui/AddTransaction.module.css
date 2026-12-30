@@ -28,3 +28,50 @@
 .dates input {
   padding: 10px 6px;
 }
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  font-size: 14px;
+}
+.buttons button {
+  padding: 10px;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.buttons button:first-child {
+  background: var(--inset);
+  color: var(--secondary);
+}
+.buttons button:global(.primary) {
+  height: auto;
+}
+.delete {
+  color: var(--expense);
+  margin: 16px auto 0;
+  padding: 8px;
+  font-size: 14px;
+}
+.delete svg {
+  width: 17px;
+}
+.confirmation {
+  margin-top: 22px;
+  overflow-wrap: anywhere;
+}
+.confirmation small {
+  margin-top: 6px;
+}
+.confirmation p,
+.error {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+.buttons .danger {
+  background: var(--expense-soft);
+  color: var(--expense);
+}
+.error {
+  color: var(--expense);
+}

@@ -1,5 +1,6 @@
 import { storageKeys } from "../../../shared/config/storage.ts";
-import type { Transaction } from "../model/types";
+import { identifyTransactions } from "../model/history.ts";
+import type { StoredTransaction, Transaction } from "../model/types";
 
 const storageKey = storageKeys.transactions;
 
@@ -19,13 +20,34 @@ function migrateLegacyRows(rows: Transaction[]) {
   return matches ? rows.slice(0, -count) : rows;
 }
 
-export function loadTransactions(): Transaction[] {
-  const saved = localStorage.getItem(storageKey);
+export function loadTransactions(
+  saved = localStorage.getItem(storageKey),
+): Transaction[] {
   if (saved !== null) return JSON.parse(saved);
   const legacy = localStorage.getItem("webfinance.entries.v1");
   return legacy ? migrateLegacyRows(JSON.parse(legacy) ?? []) : [];
 }
 
-export function saveTransactions(rows: Transaction[]) {
-  localStorage.setItem(storageKey, JSON.stringify(rows));
+export function readHistory() {
+  const version = localStorage.getItem(storageKey);
+  const source = loadTransactions(version);
+  const rows = identifyTransactions(source);
+  const migrated = rows.some(
+    (row, i) => row.id !== (source[i] as Partial<StoredTransaction>).id,
+  );
+  return { version, rows, migrated };
+}
+
+export function saveTransactions(
+  rows: StoredTransaction[],
+  expected: string | null,
+) {
+  if (localStorage.getItem(storageKey) !== expected) {
+    throw new Error(
+      "История изменилась в другой вкладке. Обновите страницу перед повторной правкой.",
+    );
+  }
+  const value = JSON.stringify(rows);
+  localStorage.setItem(storageKey, value);
+  return value;
 }

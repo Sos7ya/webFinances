@@ -237,3 +237,37 @@ input::placeholder {
     padding: 10px 6px;
   }
 }
+.undo-removal {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  width: max-content;
+  max-width: 94vw;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 28px var(--dialog-shadow);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.undo-removal button {
+  color: var(--accent);
+  gap: 6px;
+  min-height: 36px;
+}
+.undo-removal button:last-child {
+  color: var(--secondary);
+}
+.undo-removal svg {
+  width: 17px;
+}
+body:has(.undo-removal) main {
+  padding-bottom: 110px;
+}

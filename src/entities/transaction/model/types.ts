@@ -30,3 +30,10 @@ export type Transaction = {
   /** Сумма в копейках. Расходы хранятся со знаком минус. */
   amount: number;
 };
+
+// У фактической записи есть собственный ID, независимый от источника в плане.
+export type StoredTransaction = Transaction & { id: string };
+export type TransactionFields = Pick<
+  Transaction,
+  "title" | "category" | "date" | "amount"
+>;

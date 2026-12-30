@@ -1,5 +1,7 @@
 export {
   type Transaction,
+  type StoredTransaction,
+  type TransactionFields,
   expenseCategories,
   incomeCategories,
 } from "./model/types";
@@ -26,3 +28,4 @@ export {
   keepReservations,
   subscriptionReserves,
 } from "./model/reservations";
+export { isManual } from "./model/history";

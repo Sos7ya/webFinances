@@ -3,7 +3,7 @@ import styles from "./OverviewPage.module.css";
 import { TransactionHistory } from "@/widgets/transaction-history";
 import { FinancialSummary } from "@/widgets/financial-summary";
 import { ExpenseBreakdown } from "@/widgets/expense-breakdown";
-import type { Report } from "@/entities/transaction";
+import type { Report, StoredTransaction } from "@/entities/transaction";
 
 type Props = {
   forecastSummary: ReactNode;
@@ -13,6 +13,7 @@ type Props = {
   report: Report;
   hidden: boolean;
   onToggle: () => void;
+  onEdit: (row: StoredTransaction) => void;
   onViewAll: () => void;
 };
 
@@ -29,6 +30,7 @@ export function OverviewPage(props: Props) {
         <TransactionHistory
           transactions={report.transactions.slice(0, 6)}
           hidden={hidden}
+          onEdit={props.onEdit}
           onViewAll={props.onViewAll}
         />
         <ExpenseBreakdown report={report} hidden={hidden} />

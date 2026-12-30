@@ -217,9 +217,17 @@ export function parseBackup(source: string) {
     ids.size === schedules.length + debts.length,
     "В копии повторяются идентификаторы расписаний или долгов.",
   );
+  const transactionIds = new Set<string>();
   const payments = new Set<string>();
   const balances = new Map(debts.map((debt) => [debt.id, debt.opening]));
   for (const row of transactions) {
+    if ("id" in row) {
+      check(
+        text(row.id) && !transactionIds.has(row.id),
+        "Некорректный или повторяющийся идентификатор операции.",
+      );
+      transactionIds.add(row.id);
+    }
     if (row.scheduleId) {
       const key = row.scheduleId + ":" + row.date;
       check(

@@ -1,7 +1,7 @@
-import type { Transaction, Category } from "./types";
+import type { StoredTransaction, Category } from "./types";
 
 export function monthlyReport(
-  rows: Transaction[],
+  rows: StoredTransaction[],
   month: string,
   days: number,
   openingBalance = 0,

@@ -1,3 +1,4 @@
+import { OperationFields } from "./OperationFields";
 import styles from "./AddTransaction.module.css";
 import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
@@ -8,8 +9,6 @@ import {
   intervals,
   subscriptionAmount,
   editSubscription,
-  expenseCategories,
-  incomeCategories,
 } from "@/entities/transaction";
 import { iso } from "@/shared/lib/date";
 
@@ -102,56 +101,17 @@ export function TransactionDialog({
           else save(row);
         }}
       >
-        {!subscription && (
-          <div className={styles.switch}>
-            {["Расход", "Доход"].map((type, i) => (
-              <button
-                type="button"
-                key={type}
-                className={income === Boolean(i) ? styles.active : ""}
-                onClick={() => setIncome(Boolean(i))}
-              >
-                {type}
-              </button>
-            ))}
-          </div>
-        )}
-        <label>
-          Название
-          <input
-            name="title"
-            defaultValue={existing?.title}
-            required
-            pattern=".*\S.*"
-            maxLength={70}
-          />
-        </label>
-        <label>
-          Сумма, ₽
-          <input
-            name="amount"
-            defaultValue={
-              editing
-                ? -subscriptionAmount(editing.rule, editing.rows, today) / 100
-                : undefined
-            }
-            type="number"
-            step=".01"
-            min=".01"
-            max="999999999"
-            required
-          />
-        </label>
-        {!subscription && (
-          <label>
-            Категория
-            <select name="category" key={String(income)}>
-              {(income ? incomeCategories : expenseCategories).map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
-          </label>
-        )}
+        <OperationFields
+          subscription={subscription}
+          income={income}
+          setIncome={setIncome}
+          title={existing?.title}
+          amount={
+            editing
+              ? subscriptionAmount(editing.rule, editing.rows, today)
+              : undefined
+          }
+        />
         <label>
           Повторение
           <select
